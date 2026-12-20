@@ -334,6 +334,7 @@ public:
 
 class ParkingManager {
 private:
+    static ParkingManager* instance;
     ParkingLot* parkingLot;
     PricingStrategy* pricingStrategy;
 
@@ -341,14 +342,22 @@ private:
 
     int ticketCounter;
 
-public:
-    ParkingManager(
+     ParkingManager(
         ParkingLot* parkingLot,
         PricingStrategy* pricingStrategy
     )
         : parkingLot(parkingLot),
           pricingStrategy(pricingStrategy),
           ticketCounter(1) {}
+
+
+public:
+   static ParkingManager* getInstance(ParkingLot* parkingLot,PricingStrategy* pricingStrategy){
+    if (instance==nullptr){
+        instance= new ParkingManager(parkingLot,pricingStrategy);
+    }
+    return instance;
+   }
 
     ParkingTicket* parkVehicle(Vehicle* vehicle) {
         if (vehicle == nullptr)
@@ -433,7 +442,7 @@ public:
     }
 };
 
-
+ParkingManager* ParkingManager::instance = nullptr;
 
 int main() {
 
@@ -473,7 +482,7 @@ int main() {
 
 
     ParkingManager* manager =
-        new ParkingManager(lot, pricing);
+        ParkingManager::getInstance(lot, pricing);
 
 
     Vehicle* car = VehicleFactory::createVehicle(
