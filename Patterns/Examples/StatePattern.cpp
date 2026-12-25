@@ -130,11 +130,11 @@ class Order{
 
 int main(){
 
-    Order* newOrder= new Order();
+    Order order;
 
-    newOrder->confirm();
-    newOrder->ship();
-    newOrder->deliver();
+    order.confirm();
+    order.ship();
+    order.deliver();
 
     return 0;
 }

@@ -9,4 +9,5 @@ I have given up on this so many times to pick up something more interesting and 
 | Path | Contents |
 | --- | --- |
 | `ParkingLot/` | Parking lot system design (`parkinglot.cpp`) with class diagram |
-| `Patterns/State/` | State design pattern example |
+| [`Patterns/`](Patterns/README.md) | Imported design-pattern notes with conceptual UML diagrams |
+| [`Patterns/Examples/StatePattern.cpp`](Patterns/Examples/StatePattern.cpp) | State design pattern example |
